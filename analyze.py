@@ -31,7 +31,7 @@ split_assignments["subset"] = "train"
 split_assignments.loc[X_test.index, "subset"] = "test"
 split_assignments.to_csv("split.csv", index=False)
 
-split_assignments.head()
+print(split_assignments.head())
 
 
 y_train.hist(bins=25, edgecolor="white")

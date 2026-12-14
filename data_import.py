@@ -25,10 +25,14 @@ def featurize_molecule(smiles):
 with open("project_04.csv", newline="", encoding="utf-8") as csv_file:
     raw_data = pd.read_csv(csv_file)
 
+raw_data = raw_data = raw_data[["smiles solute", "logS_aq_avg"]]
+raw_data = raw_data.rename(columns={"logS_aq_avg": "y", "smiles solute": "smiles"})
+
 raw_data["smiles"] = raw_data["smiles"].apply(canonicalize_smiles)
 
 if raw_data["smiles"].isnull().any():
     print("Some SMILES strings could not be canonicalized.")
+
 
 clear_data = raw_data.dropna(subset=["smiles"]).copy()
 
@@ -47,4 +51,3 @@ descriptor_matrix.insert(0, "smiles", clear_data["smiles"])
 descriptor_matrix["y"] = clear_data["y"]
 
 descriptor_matrix.to_csv("molecular_descriptors_04.csv", index=False)
-
