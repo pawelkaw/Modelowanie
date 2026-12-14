@@ -1,0 +1,7 @@
+Etap,Liczba deskryptorów
+Przed filtracją,217
+Kolumny bez braków,217
+Po usunięciu stałych,184
+Standaryzacja,184
+"|r| ≤ 0,90",146
+Niezależność liniowa,140
